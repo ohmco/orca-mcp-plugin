@@ -30712,7 +30712,7 @@ var orca_plugin_default = {
   name: "MCP Server for Orca",
   version: "0.5.8",
   license: "MIT",
-  repository: "https://github.com/Nyrest/orca-mcp-plugin",
+  repository: "https://github.com/ohmco/orca-mcp-plugin",
   description: "Start coding tasks, check progress and read results from ChatGPT or another MCP client.",
   execution: "trusted-worker",
   main: "main.mjs",
@@ -30811,6 +30811,7 @@ import { promisify } from "node:util";
 // src/defaults.json
 var defaults_default = {
   port: 17862,
+  hosts: "runtime:4d5561f6-20e4-4193-9321-ccd149cb2cdf",
   vpn: false,
   internet: false,
   origin: "",
@@ -31152,6 +31153,7 @@ function binary2() {
     join2(dirname(process.execPath), "resources", "bin", name),
     join2(dirname(process.execPath), "..", "Resources", "bin", name),
     join2(process.env.LOCALAPPDATA || "/", "Programs", "orca", "resources", "bin", name),
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
     "/opt/Orca/resources/bin/orca",
     "/opt/orca/resources/bin/orca",
     "/usr/bin/orca-ide",
@@ -39986,7 +39988,7 @@ async function activate(orca) {
         });
         await new Promise((resolve, reject) => {
           next.once("error", reject);
-          next.listen({ host: "::", port: c.port, ipv6Only: false, exclusive: true }, () => {
+          next.listen({ host: "127.0.0.1", port: c.port, exclusive: true }, () => {
             next.removeListener("error", reject);
             resolve();
           });

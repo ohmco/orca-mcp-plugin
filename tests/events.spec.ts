@@ -424,7 +424,7 @@ async function dots(t: TestContext, callback: Send) {
   const { config } = await import('../src/network')
   const { Auth } = await import('../src/auth')
 
-  const settings = config({})
+  const settings = config({ hosts: '' })
   const f = fixture()
   const auth = new Auth(f.ctx.store, f.ctx.secrets, () => settings)
   await auth.init()

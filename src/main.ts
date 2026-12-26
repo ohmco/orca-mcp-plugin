@@ -231,7 +231,7 @@ export default async function activate(orca: Context['orca']) {
         })
         await new Promise<void>((resolve, reject) => {
           next.once('error', reject)
-          next.listen({ host: '::', port: c.port, ipv6Only: false, exclusive: true }, () => {
+          next.listen({ host: '127.0.0.1', port: c.port, exclusive: true }, () => {
             next.removeListener('error', reject)
             resolve()
           })

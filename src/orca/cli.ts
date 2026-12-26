@@ -18,6 +18,7 @@ export function binary() {
     join(dirname(process.execPath), 'resources', 'bin', name),
     join(dirname(process.execPath), '..', 'Resources', 'bin', name),
     join(process.env.LOCALAPPDATA || '/', 'Programs', 'orca', 'resources', 'bin', name),
+    '/Applications/Orca.app/Contents/Resources/bin/orca',
     '/opt/Orca/resources/bin/orca',
     '/opt/orca/resources/bin/orca',
     '/usr/bin/orca-ide',
